@@ -1,0 +1,116 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}MyUno - Accueil{% endblock %}
+
+{% block body %}
+<style>
+    .welcome-page {
+        max-width: 900px;
+        margin: 2rem auto;
+        padding: 1.5rem;
+        font-family: Arial, sans-serif;
+        color: #1f2937;
+    }
+
+    .hero {
+        background: linear-gradient(135deg, #ef4444, #f59e0b);
+        color: #fff;
+        border-radius: 14px;
+        padding: 1.5rem;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero h1 {
+        margin: 0 0 .5rem 0;
+        font-size: 2rem;
+    }
+
+    .hero p {
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .grid {
+        margin-top: 1.25rem;
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .card {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 1rem;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .card h2 {
+        margin-top: 0;
+        font-size: 1.1rem;
+    }
+
+    .card ul {
+        margin: .5rem 0 0;
+        padding-left: 1.1rem;
+        line-height: 1.5;
+    }
+
+    .cta {
+        margin-top: 1.5rem;
+        text-align: center;
+    }
+
+    .play-btn {
+        display: inline-block;
+        background: #111827;
+        color: #fff;
+        text-decoration: none;
+        padding: .8rem 1.4rem;
+        border-radius: 999px;
+        font-weight: 700;
+        transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .play-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px rgba(17, 24, 39, 0.25);
+    }
+</style>
+
+<div class="welcome-page">
+    <section class="hero">
+        <h1>Bienvenue sur MyUno</h1>
+        <p>
+            Affronte 3 ordinateurs dans une partie de Uno en ligne.
+        </p>
+    </section>
+
+    <section class="grid">
+        <article class="card">
+            <h2>Parcours de la partie</h2>
+            <ul>
+                <li><strong>/start</strong> : initialise une nouvelle partie puis redirige vers <strong>/play</strong>.</li>
+                <li><strong>/play</strong> : affiche la pile, les adversaires et ta main.</li>
+                <li><strong>/player?id=...</strong> : joue la carte sélectionnée par le joueur.</li>
+                <li><strong>/ennemy?id=...</strong> : fait jouer un adversaire (ou piocher si besoin).</li>
+            </ul>
+        </article>
+
+        <article class="card">
+            <h2>Règles</h2>
+            <ul>
+                <li>Tu poses une carte de même <strong>couleur</strong> ou <strong>valeur</strong> que le sommet de la pile.</li>
+                <li>Si aucune carte n'est jouable, tu <strong>pioches</strong>.</li>
+                <li><strong>X</strong> : le joueur suivant passe son tour.</li>
+                <li><strong>S</strong> : le sens du jeu change.</li>
+                <li><strong>+2</strong> : le joueur suivant doit poser un +2, sinon il pioche 2 (effet cumulatif).</li>
+            </ul>
+        </article>
+    </section>
+
+    <div class="cta">
+        <a class="play-btn" href="{{ path('app_start') }}">Lancer une partie</a>
+    </div>
+</div>
+{% endblock %}

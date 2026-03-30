@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Victoire{% endblock %}
+
+{% block body %}
+<style>
+    .win-page {
+        max-width: 900px;
+        margin: 2rem auto;
+        padding: 1.5rem;
+        font-family: Arial, sans-serif;
+        color: #1f2937;
+        text-align: center;
+    }
+
+    .win-title {
+        margin: 0 0 .8rem 0;
+        font-size: 2rem;
+    }
+
+    .win-text {
+        margin: 0 0 1.2rem 0;
+        line-height: 1.5;
+    }
+
+    .home-button {
+        display: inline-block;
+        text-decoration: none;
+        background: #111827;
+        color: #fff;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: .8rem 1.4rem;
+        transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .home-button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px rgba(17, 24, 39, 0.25);
+    }
+</style>
+
+<div class="win-page">
+    <h1 class="win-title">Victoire !</h1>
+
+    {% if winner %}
+        <p class="win-text">Le grand gagnant est <strong>{{ winner }}</strong>.</p>
+    {% else %}
+        <p class="win-text">Partie terminee, mais aucun gagnant n'a ete detecte.</p>
+    {% endif %}
+
+    <a class="home-button" href="{{ path('app_welcome') }}">Revenir a l'accueil</a>
+</div>
+{% endblock %}
